@@ -27,6 +27,7 @@ class TaskCreate(BaseModel):
     title: str
     deadline: Optional[str] = None
     duration: Optional[int] = None
+    user_name: str
 
 class TaskUpdate(BaseModel):
     title: Optional[str] = None
@@ -42,6 +43,7 @@ class TaskResponse(BaseModel):
     created_at: str
     deadline: str
     duration: int
+    user_name: str
 
 # --- Validation helpers ---
 
@@ -80,8 +82,11 @@ async def root():
     return {"message": "Task Manager API"}
 
 @api_router.get("/tasks", response_model=List[TaskResponse])
-async def get_tasks():
-    tasks = await db.tasks.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
+async def get_tasks(user_name: str = ""):
+    query = {}
+    if user_name:
+        query["user_name"] = user_name
+    tasks = await db.tasks.find(query, {"_id": 0}).sort("created_at", -1).to_list(1000)
     return tasks
 
 @api_router.post("/tasks", response_model=TaskResponse, status_code=201)
@@ -96,6 +101,7 @@ async def create_task(data: TaskCreate):
         "created_at": now.isoformat(),
         "deadline": deadline_str,
         "duration": duration,
+        "user_name": data.user_name,
     }
     
     await db.tasks.insert_one(task)

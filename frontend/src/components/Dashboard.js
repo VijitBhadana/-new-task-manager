@@ -27,14 +27,14 @@ export function Dashboard({ userName, onNameChange, onBackToWelcome }) {
 
   const fetchTasks = useCallback(async () => {
     try {
-      const res = await axios.get(`${API}/tasks`);
+      const res = await axios.get(`${API}/tasks`, { params: { user_name: userName } });
       setTasks(res.data);
     } catch (err) {
       toast.error("Failed to fetch tasks");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [userName]);
 
   useEffect(() => {
     fetchTasks();
@@ -68,7 +68,7 @@ export function Dashboard({ userName, onNameChange, onBackToWelcome }) {
 
   const handleAddTask = async (taskData) => {
     try {
-      const res = await axios.post(`${API}/tasks`, taskData);
+      const res = await axios.post(`${API}/tasks`, { ...taskData, user_name: userName });
       setTasks((prev) => [res.data, ...prev]);
       toast.success("Task created");
     } catch (err) {
