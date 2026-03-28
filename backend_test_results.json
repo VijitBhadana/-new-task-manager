@@ -1,0 +1,68 @@
+{
+  "timestamp": "2026-03-28T06:04:23.339331",
+  "total_tests": 12,
+  "passed_tests": 12,
+  "success_rate": "100.0%",
+  "results": [
+    {
+      "test": "API Root",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "GET /api/tasks (empty)",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "POST /api/tasks (empty title)",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "POST /api/tasks (no deadline/duration)",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "POST /api/tasks (negative duration)",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "POST /api/tasks (duration)",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "POST /api/tasks (deadline)",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "GET /api/tasks (with data)",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "PUT /api/tasks/b4904284-09c1-44f2-a9e5-ef7941956435 (toggle completion)",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "PUT /api/tasks/b4904284-09c1-44f2-a9e5-ef7941956435 (update title)",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "DELETE /api/tasks/b4904284-09c1-44f2-a9e5-ef7941956435",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "DELETE /api/tasks/nonexistent",
+      "success": true,
+      "details": ""
+    }
+  ]
+}
