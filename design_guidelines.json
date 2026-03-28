@@ -1,0 +1,116 @@
+{
+  "theme": "Light & Dark Mode",
+  "archetype": "Archetype 4: Swiss & High-Contrast",
+  "typography": {
+    "fonts": {
+      "headings": "Manrope",
+      "body": "IBM Plex Sans",
+      "monospace": "IBM Plex Mono"
+    },
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl font-black tracking-tighter leading-none",
+      "h2": "text-2xl sm:text-3xl font-bold tracking-tight",
+      "h3": "text-xl sm:text-2xl font-semibold tracking-tight",
+      "h4": "text-lg font-medium",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm font-medium",
+      "overline": "text-xs font-bold uppercase tracking-[0.2em]"
+    },
+    "guidelines": [
+      "No default bolding. Use high-contrast font weights: 'font-light' vs 'font-black'.",
+      "Headings must use tight tracking. Overlines must use wide tracking.",
+      "Never center paragraphs. Left-align dense data and text."
+    ]
+  },
+  "colors": {
+    "light": {
+      "background": "#FFFFFF",
+      "foreground": "#0A0A0A",
+      "muted": "#F4F4F5",
+      "muted_foreground": "#71717A",
+      "border": "#E4E4E7",
+      "primary": "#0A0A0A",
+      "primary_foreground": "#FFFFFF",
+      "accent": "#0000FF",
+      "warning": "#F59E0B",
+      "danger": "#EF4444",
+      "success": "#10B981"
+    },
+    "dark": {
+      "background": "#09090B",
+      "foreground": "#FAFAFA",
+      "muted": "#27272A",
+      "muted_foreground": "#A1A1AA",
+      "border": "#27272A",
+      "primary": "#FAFAFA",
+      "primary_foreground": "#09090B",
+      "accent": "#3B82F6",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "success": "#059669"
+    },
+    "status_indicators": {
+      "normal": "bg-accent/10 text-accent border-accent/20",
+      "warning": "bg-warning/10 text-warning border-warning/20",
+      "overdue": "bg-danger/10 text-danger border-danger/20",
+      "completed": "opacity-50 grayscale line-through"
+    },
+    "guidelines": [
+      "Use 'Neo-Brutalist' approach: hard contrasts. Primary buttons are Pitch Black (Light) or Stark White (Dark).",
+      "Status colors should be used sparingly as bright accents on an otherwise monochrome technical base."
+    ]
+  },
+  "visual_enhancers": {
+    "surface_strategy": "Grid Borders (The 'Technical' Look)",
+    "borders": "1px solid crisp borders across widgets. Use rounded-none or max rounded-sm to maintain technical rigidity.",
+    "shadows": "Minimal. Use sharp 1px offset shadows if necessary, or entirely flat UI relying on borders for definition.",
+    "glassmorphism": "None. Use solid background colors for all elements to maintain high readability and functional clarity."
+  },
+  "grids_and_layouts": {
+    "page_structure": "Dashboard Layout. Fixed header, scrollable main content.",
+    "spacing_scale": "Dense. p-4 to p-8 for containers. gap-4 for task lists.",
+    "bento_grid": "The 'Control Room' Grid for dashboard stats if any, otherwise a single column linear list or responsive grid for tasks: grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6.",
+    "guidelines": [
+      "Every pixel utilized. h-full on children for alignment.",
+      "Containers with borders must have internal padding (p-4 or p-6) to prevent text collision."
+    ]
+  },
+  "motion": {
+    "hover_states": "Crisp, fast transitions. Buttons invert colors or translate slightly. border color darkens on hover.",
+    "list_animations": "Staggered fade-in for task items. Smooth exit animation on delete.",
+    "toasts": "Slide in from bottom-right. Fast, snappy."
+  },
+  "accessibility": {
+    "contrast": "Ensure 4.5:1 ratio for text. Active elements must be clearly defined.",
+    "reduced_motion": "Respect prefers-reduced-motion CSS queries.",
+    "data_testid": "MANDATORY on all interactive elements (buttons, inputs, toggles, filter dropdowns, edit buttons)."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "modal_background",
+        "url": "https://images.pexels.com/photos/3637943/pexels-photo-3637943.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Minimalist geometric building facade to be used as an abstract artistic background image for the Name Entry Modal to set a premium tone."
+      }
+    ],
+    "icons": "Use Phosphor Icons (@phosphor-icons/react) for a dense, high-end technical dashboard look."
+  },
+  "component_path": {
+    "ui_components": "Shadcn UI",
+    "required_shadcn": ["button", "input", "checkbox", "dialog", "badge", "dropdown-menu", "calendar", "popover", "card"],
+    "modifications": "Override default radii in tailwind config to 0 (rounded-none). Strip default box-shadows. Use strict technical borders."
+  },
+  "instructions_to_main_agent": [
+    "Install dependencies: @phosphor-icons/react, date-fns, sonner, framer-motion.",
+    "Use Manrope font for all headings and IBM Plex Sans for body text.",
+    "Set up Tailwind dark mode ('class' strategy). Implement a theme toggle in the header.",
+    "Initialize Shadcn UI with Neutral or Zinc color base, and customize the radius to 0 in theme variables.",
+    "Implement Name Entry Modal on first visit (check localStorage). Display Name and dark mode toggle in the header.",
+    "Task Input should be prominent at the top with a calendar popover for deadline.",
+    "Implement 'Task Status' visually: color-code task card borders/badges based on deadline (Normal = future, Warning = within 24h, Overdue = past deadline).",
+    "Task List needs filters (All/Completed/Pending) and a search bar.",
+    "Use Sonner for Deadline Reminder toasts when a user logs in or a task approaches deadline.",
+    "Add 'data-testid' to EVERY interactive element (e.g., data-testid='add-task-input', data-testid='task-checkbox-1').",
+    "Ensure the UI follows the 'Swiss High-Contrast' aesthetic: mostly black & white with stark, bright functional accents. NO rounded corners."
+  ]
+}
